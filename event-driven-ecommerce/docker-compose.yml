@@ -1,0 +1,41 @@
+services:
+  db-orders:
+    image: postgres:15-alpine
+    container_name: db-orders
+    environment:
+      POSTGRES_DB: orders_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_orders:/var/lib/postgresql/data
+
+  db-inventory:
+    image: postgres:15-alpine
+    container_name: db-inventory
+    environment:
+      POSTGRES_DB: inventory_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_inventory:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq-broker
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis-cache
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata_orders:
+  pgdata_inventory:
